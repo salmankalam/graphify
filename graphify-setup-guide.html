@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphify — Setup Guide</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #171a23;
+    --panel2: #1d2130;
+    --border: #2a2f42;
+    --text: #e6e8ef;
+    --muted: #9aa1b5;
+    --accent: #6c8cff;
+    --accent2: #9d7bff;
+    --green: #4ade80;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --code-bg: #0b0d13;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .container { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+  header { text-align: center; padding: 32px 0 40px; }
+  header h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; }
+  header h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header p { color: var(--muted); max-width: 640px; margin: 12px auto 0; font-size: 1.05rem; }
+  .badges { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+  .badge {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    padding: 5px 14px; border-radius: 999px; font-size: 0.8rem;
+  }
+  h2 {
+    font-size: 1.5rem; font-weight: 700; margin: 48px 0 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  h2 .step {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #0b0d13; font-size: 1rem; font-weight: 800;
+    width: 30px; height: 30px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 14px; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  p { color: var(--text); margin-bottom: 10px; }
+  .muted { color: var(--muted); }
+  ul { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 6px; }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 18px; overflow-x: auto; margin: 12px 0; font-size: 0.9rem;
+  }
+  code { font-family: "SF Mono", Consolas, "JetBrains Mono", monospace; font-size: 0.88em; }
+  :not(pre) > code { background: var(--panel2); border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px; color: var(--accent2); }
+  .comment { color: var(--muted); }
+  .cmd { color: #8fd0ff; }
+  .out { color: var(--green); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .file-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
+  .file-box { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+  .file-box .name { font-family: "SF Mono", Consolas, monospace; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+  .file-box .desc { color: var(--muted); font-size: 0.9rem; }
+  .tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 12px 0; }
+  .tip { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 16px; }
+  .tip .t { font-weight: 700; margin-bottom: 4px; }
+  .tip .d { color: var(--muted); font-size: 0.9rem; }
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { padding: 8px 0 8px 32px; position: relative; border-bottom: 1px dashed var(--border); }
+  .checklist li::before {
+    content: ""; position: absolute; left: 0; top: 13px; width: 16px; height: 16px;
+    border: 2px solid var(--accent); border-radius: 4px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .callout { border-radius: var(--radius); padding: 16px 20px; margin: 14px 0; font-size: 0.95rem; }
+  .callout.info { background: rgba(108,140,255,0.08); border: 1px solid rgba(108,140,255,0.35); }
+  .callout.warn { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.35); }
+  .callout .label { font-weight: 800; margin-right: 8px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 24px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Graphify <span>Setup Guide</span></h1>
+  <p>Turn any folder of code, docs, PDFs, images, or video into a knowledge graph you query, trace, and prove things about — instead of grepping through files.</p>
+  <div class="badges">
+    <span class="badge">Open source · Apache-2.0</span>
+    <span class="badge">PyPI: graphifyy</span>
+    <span class="badge">Python 3.10+</span>
+    <span class="badge">No API key needed for code</span>
+  </div>
+</header>
+
+<h2><span class="step">1</span>Check prerequisites</h2>
+<div class="card">
+  <p>You need Python 3.10+ and <strong>either</strong> <code>uv</code> (recommended) or <code>pipx</code>. Check what you have:</p>
+  <pre><code><span class="cmd">python --version</span>      <span class="comment"># want 3.10+</span>
+<span class="cmd">uv --version</span>          <span class="comment"># or: pipx --version</span></code></pre>
+  <p class="muted">Windows quick install: <code>winget install astral-sh.uv</code> — macOS: <code>brew install python@3.12 uv</code></p>
+</div>
+
+<h2><span class="step">2</span>Install the package</h2>
+<div class="card">
+  <p>The PyPI package is <code>graphifyy</code> (double-y). The command stays <code>graphify</code>. One of these, once:</p>
+  <pre><code><span class="comment"># Recommended — isolated environment</span>
+<span class="cmd">uv tool install graphifyy</span>
+
+<span class="comment"># Alternatives</span>
+<span class="cmd">pipx install graphifyy</span>
+<span class="cmd">pip install graphifyy</span></code></pre>
+  <div class="callout warn">
+    <span class="label">⚠ Windows</span>If you see <code>graphify: command not found</code> after installing, run <code>uv tool update-shell</code> (or <code>pipx ensurepath</code>), then open a new terminal.
+  </div>
+</div>
+
+<h2><span class="step">3</span>Register the skill with your AI assistant</h2>
+<div class="card">
+  <pre><code><span class="cmd">graphify install</span></code></pre>
+  <p class="muted">That registers the <code>/graphify</code> skill for your assistant (Claude Code, Cursor, Codex, Copilot, Gemini CLI, OpenCode — 15+ platforms). For OpenCode specifically: <code>graphify install --platform opencode</code>. To scope it to the current repo only: <code>graphify install --project</code>.</p>
+</div>
+
+<h2><span class="step">4</span>Build the graph</h2>
+<div class="card">
+  <p>In your AI assistant, type:</p>
+  <pre><code><span class="cmd">/graphify .</span></code></pre>
+  <div class="callout warn">
+    <span class="label">⚠ PowerShell</span>Use <code>graphify .</code> without the leading slash — the slash is a path separator in PowerShell.
+  </div>
+  <p>Or run a specific folder: <code>/graphify ./src</code>. For docs-only semantic passes: <code>/graphify ./docs</code>.</p>
+</div>
+
+<h2><span class="step">5</span>What you get</h2>
+<p>Three files in <code>graphify-out/</code>:</p>
+<div class="file-grid">
+  <div class="file-box">
+    <div class="name">graph.html</div>
+    <div class="desc">Interactive force-directed graph. Open in any browser, click nodes, filter, search — no server needed.</div>
+  </div>
+  <div class="file-box">
+    <div class="name">GRAPH_REPORT.md</div>
+    <div class="desc">Plain-language highlights: god nodes, communities, surprising connections, suggested questions.</div>
+  </div>
+  <div class="file-box">
+    <div class="name">graph.json</div>
+    <div class="desc">The full graph data (GraphRAG-ready). Query it anytime without re-reading your files.</div>
+  </div>
+</div>
+
+<h2><span class="step">6</span>Query it instead of grepping</h2>
+<div class="card">
+  <p>Once the graph exists, every codebase question goes through the graph — fast, scoped subgraphs, no full-file reads.</p>
+  <pre><code><span class="cmd">graphify query "what connects auth to the database?"</span>
+<span class="cmd">graphify path "UserService" "DatabasePool"</span>   <span class="comment"># shortest path between two concepts</span>
+<span class="cmd">graphify explain "RateLimiter"</span>                <span class="comment"># node + its neighbors</span></code></pre>
+</div>
+
+<h2><span class="step">7</span>Team setup (optional)</h2>
+<div class="card">
+  <ul>
+    <li><strong>Commit <code>graphify-out/</code></strong> so every teammate starts with a map. Add to <code>.gitignore</code>: <code>graphify-out/cost.json</code>.</li>
+    <li><strong>Auto-rebuild on commit:</strong> <code>graphify hook install</code> — AST-only, no API cost, and sets up a git merge driver so <code>graph.json</code> never conflicts.</li>
+    <li><strong>Refresh when docs change:</strong> <code>/graphify . --update</code> re-extracts only changed files.</li>
+  </ul>
+</div>
+
+<h2>New project — what to do next time</h2>
+<div class="card">
+  <ol class="checklist">
+    <li><code>uv tool install graphifyy</code> — first time on a new machine only</li>
+    <li><code>graphify install</code> — register the skill (already done, skip if you've used it before)</li>
+    <li>Open the project folder in your AI assistant</li>
+    <li>Type <code>/graphify .</code> (or <code>graphify .</code> in PowerShell)</li>
+    <li>Open <code>graphify-out/graph.html</code> in your browser for the visual map</li>
+    <li>For questions, just ask normally — your assistant runs <code>graphify query</code> against the graph automatically</li>
+    <li>After major refactors or when docs change, run <code>/graphify . --update</code></li>
+  </ol>
+</div>
+
+<div class="card">
+  <h3>OpenCode: two commands, two different jobs</h3>
+  <table>
+    <tr><th style="width: 40%">Command</th><th>What it does</th><th>How often</th></tr>
+    <tr>
+      <td><code>graphify install --platform opencode</code></td>
+      <td>Registers the <code>/graphify</code> skill in your user profile so the command exists everywhere.</td>
+      <td><strong>Once per machine</strong> — not per project.</td>
+    </tr>
+    <tr>
+      <td><code>graphify opencode install</code></td>
+      <td>Wires the "auto-consult" behavior into a project: writes <code>AGENTS.md</code> + <code>.opencode/plugins/graphify.js</code> so the agent queries the graph before answering codebase questions and rebuilds it after changes.</td>
+      <td><strong>Once per project</strong> — project-local files.</td>
+    </tr>
+  </table>
+  <div class="callout info">
+    <span class="label">Note</span>If you skip <code>graphify opencode install</code>, the skill still works — you just type <code>/graphify</code> yourself instead of the agent checking the graph automatically.
+  </div>
+</div>
+
+<h2>Why it's useful</h2>
+<div class="tips">
+  <div class="tip">
+    <div class="t">Real graph, not a vector index</div>
+    <div class="d">No embeddings, no vector store. You traverse actual relationships — ask a question, trace a path, explain a concept.</div>
+  </div>
+  <div class="tip">
+    <div class="t">Code maps for free, fully local</div>
+    <div class="d">tree-sitter AST across ~40 languages resolves calls / imports / inherits edges. Deterministic, no LLM, nothing leaves your machine.</div>
+  </div>
+  <div class="tip">
+    <div class="t">Honest audit trail</div>
+    <div class="d">Every edge is tagged EXTRACTED (explicit in source) or INFERRED (derived) — you always know what was read vs guessed.</div>
+  </div>
+  <div class="tip">
+    <div class="t">Structure you'd never think to ask for</div>
+    <div class="d">God nodes show what everything flows through; Leiden community detection groups the graph into labeled subsystems.</div>
+  </div>
+  <div class="tip">
+    <div class="t">Persistent, incremental, shareable</div>
+    <div class="d">The graph survives across sessions, updates incrementally, and is meant to be committed to git for your whole team.</div>
+  </div>
+  <div class="tip">
+    <div class="t">Beyond code</div>
+    <div class="d">Docs, PDFs, images, and video/audio map into the same graph. Rationale comments (# WHY:) and ADR/RFC citations become first-class nodes.</div>
+  </div>
+</div>
+
+<h2>Common commands cheat-sheet</h2>
+<div class="card">
+  <table>
+    <tr><th>Task</th><th>Command</th></tr>
+    <tr><td>Build graph for a folder</td><td><code>/graphify ./path</code></td></tr>
+    <tr><td>Re-extract only changed files</td><td><code>/graphify ./path --update</code></td></tr>
+    <tr><td>Skip the HTML</td><td><code>/graphify ./path --no-viz</code></td></tr>
+    <tr><td>Deeper inference edges</td><td><code>/graphify ./path --mode deep</code></td></tr>
+    <tr><td>Preserve edge direction</td><td><code>/graphify ./path --directed</code></td></tr>
+    <tr><td>Obsidian vault</td><td><code>/graphify ./path --obsidian</code></td></tr>
+    <tr><td>Wiki for agents</td><td><code>/graphify ./path --wiki</code></td></tr>
+    <tr><td>Neo4j / FalkorDB</td><td><code>/graphify ./path --neo4j</code> · <code>--falkordb</code></td></tr>
+    <tr><td>Watch mode</td><td><code>/graphify ./path --watch</code></td></tr>
+    <tr><td>Serve as MCP server</td><td><code>graphify ./path --mcp</code></td></tr>
+    <tr><td>Fetch URL/paper into corpus</td><td><code>/graphify add https://...</code></td></tr>
+    <tr><td>Headless CI extraction</td><td><code>graphify extract ./docs --backend gemini</code></td></tr>
+  </table>
+</div>
+
+<footer>
+  Official: <a href="https://github.com/Graphify-Labs/graphify">Graphify-Labs/graphify</a> · <a href="https://graphify.com">graphify.com</a> · PyPI: <a href="https://pypi.org/project/graphifyy/">graphifyy</a>
+</footer>
+
+</div>
+</body>
+</html>
